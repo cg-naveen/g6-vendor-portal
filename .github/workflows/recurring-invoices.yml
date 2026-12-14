@@ -1,10 +1,11 @@
 name: Generate Recurring Invoices
 
+# Manual trigger only. The daily schedule now lives in vercel.json, because a
+# GitHub `schedule:` trigger is disabled automatically after 60 days without a
+# commit to the default branch — which is what silently stopped billing on
+# 2026-11-23 and let the Supabase project go idle. Vercel Schedules has no such
+# inactivity rule. Keep this workflow for ad-hoc catch-up runs.
 on:
-  schedule:
-    # Runs daily at 01:00 UTC. Safe to run more/less often — the endpoint only
-    # bills vendors whose nextBillingDate has actually arrived.
-    - cron: "0 1 * * *"
   workflow_dispatch: {}
 
 jobs:
